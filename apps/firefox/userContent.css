@@ -1,0 +1,9 @@
+/* Noir Material: new tab page */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  :root, body {
+  --color-accent-primary: #afc1d2 !important; --color-accent-primary-hover: #c2d1df !important; --color-accent-primary-active: #9fb1c2 !important; --color-accent-primary-selected: #afc1d2 !important;
+  --button-text-color-primary: #202124 !important; --button-text-color-primary-hover: #202124 !important; --button-text-color-primary-active: #202124 !important;
+  --button-border-radius: 99px !important; --background-color-canvas: #1f2022 !important; --background-color-box: #28292c !important; --card-background-color: #28292c !important;
+  --newtab-background-color: #1f2022 !important; --newtab-background-color-secondary: #333538 !important; --newtab-background-card: #28292c !important; --newtab-primary-action-background: #afc1d2 !important; --newtab-text-primary-color: #e9e9eb !important;
+    background: #1f2022 !important; font-family: "Google Sans Flex Rounded", sans-serif !important; }
+}

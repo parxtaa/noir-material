@@ -1,0 +1,20 @@
+{
+ "KPackageStructure": "KWin/Effect",
+ "KPlugin": {
+  "Id": "noir_scale",
+  "Name": "Noir Open and Close",
+  "Description": "Softer version of the KWin scale effect",
+  "Category": "Window Open/Close Animation",
+  "License": "GPL",
+  "Authors": [
+   {
+    "Name": "Vlad Zahorodnii and others"
+   }
+  ],
+  "EnabledByDefault": false
+ },
+ "X-KDE-Ordering": 60,
+ "X-KWin-Config-TranslationDomain": "kwin",
+ "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+ "X-Plasma-API": "javascript"
+}

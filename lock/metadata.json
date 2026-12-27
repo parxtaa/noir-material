@@ -1,0 +1,1 @@
+{ "KPackageStructure": "Plasma/Wallpaper", "KPlugin": { "Id": "local.noir.lock", "Name": "Noir Lock Screen", "Description": "Noir wallpaper with a large Android style clock", "License": "GPL-2.0-or-later", "Version": "1.0" } }

@@ -1,0 +1,19 @@
+{
+ "KPackageStructure": "KWin/Effect",
+ "KPlugin": {
+  "Id": "noir_squash",
+  "Name": "Noir Minimize",
+  "Description": "Softer version of the KWin squash effect",
+  "Category": "Appearance",
+  "License": "GPL",
+  "Authors": [
+   {
+    "Name": "Vlad Zahorodnii and others"
+   }
+  ],
+  "EnabledByDefault": false
+ },
+ "X-KDE-Ordering": 60,
+ "X-KWin-Exclusive-Category": "minimize",
+ "X-Plasma-API": "javascript"
+}

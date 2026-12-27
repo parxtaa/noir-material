@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Puts the desktop back as it was before Noir Material. Nothing is deleted: the Noir setup is set aside.
+set -euo pipefail
+QDBUS="$(command -v qdbus-qt6 || command -v qdbus6 || echo /usr/lib/qt6/bin/qdbus)"
+ND="$HOME/.local/share/noir-desktop"; BK="$ND/backup"
+[ "$(id -u)" != 0 ] || { echo "Run this as your normal user, without sudo."; exit 1; }
+[ -f "$BK/paths.txt" ] || { echo "No backup found in $BK"; exit 1; }
+if [ "${1:-}" != --yes ]; then read -rp "Go back to the desktop you had before Noir Material? [y/N] " a; [[ "$a" == [yY]* ]] || exit 0; fi
+OLD="$ND/replaced-$(date +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"
+for h in "$ND"/undo.d/*.sh; do [ ! -f "$h" ] || bash "$h" || echo "Note: $(basename "$h") did not finish"; done   # apps and login, if they were themed
+systemctl --user stop plasma-plasmashell || true   # it rewrites its settings on exit, so stop it first
+cd "$HOME"
+aside() { if [ -e "$1" ] || [ -L "$1" ]; then mkdir -p "$OLD/$(dirname "$1")"; mv "$1" "$OLD/$1"; fi; }
+while read -r p; do
+  aside "$p"
+  if [ -e "$BK/files/$p" ]; then mkdir -p "$(dirname "$p")"; cp -a "$BK/files/$p" "$p"; fi
+done < "$BK/paths.txt"
+for p in .local/share/plasma/plasmoids/local.noir.* .local/share/kwin/effects/noir_*; do aside "$p"; done
+for p in .local/share/plasma/desktoptheme/noir .local/share/icons/NoirMaterial .local/share/color-schemes/NoirMaterial.colors .local/share/fonts/noir; do aside "$p"; done
+[ ! -s "$BK/gnome-interface.dconf" ] || dconf load /org/gnome/desktop/interface/ < "$BK/gnome-interface.dconf" || true
+fc-cache -f "$HOME/.local/share/fonts" || true
+S="$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)"   # tells running apps about the old colors
+[ -z "$S" ] || plasma-apply-colorscheme "$S" >/dev/null 2>&1 || true
+systemctl --user start plasma-plasmashell || true
+for e in noir_scale noir_squash; do "$QDBUS" org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect $e >/dev/null 2>&1 || true; done
+"$QDBUS" org.kde.KWin /KWin reconfigure || true
+echo "Restored. Log out and back in to finish. The Noir setup was moved to $OLD"

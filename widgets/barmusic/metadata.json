@@ -1,0 +1,1 @@
+{"KPackageStructure": "Plasma/Applet", "KPlugin": {"Id": "local.noir.barmusic", "Name": "Noir Bar Player", "Description": "Small media player for the top bar", "Icon": "media-playback-start", "Category": "Multimedia", "License": "MIT", "Version": "1.0"}, "X-Plasma-API-Minimum-Version": "6.0"}

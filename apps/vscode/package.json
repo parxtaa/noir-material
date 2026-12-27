@@ -1,0 +1,22 @@
+{
+ "name": "noir-material",
+ "displayName": "Noir Material",
+ "description": "Soft noir greys with mist blue",
+ "version": "1.0.0",
+ "publisher": "local",
+ "engines": {
+  "vscode": "^1.80.0"
+ },
+ "categories": [
+  "Themes"
+ ],
+ "contributes": {
+  "themes": [
+   {
+    "label": "Noir Material",
+    "uiTheme": "vs-dark",
+    "path": "./themes/noir.json"
+   }
+  ]
+ }
+}
