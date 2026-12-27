@@ -1,8 +1,10 @@
 #!/usr/bin/bash
-# Noir Material for the login screen. Run with sudo. Undo: sudo noir-login-undo
+# Noir Material for the login screen. Usage: sudo login/install.sh [PICTURE]. Undo: sudo noir-login-undo
 set -eu
 S="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"; R="${NOIR_ROOT:-}"
 [ -n "$R" ] || [ "$(id -u)" = 0 ] || { echo "Run this with sudo."; exit 1; }
+PIC="$(readlink -f "${1:-$S/assets/noir-4k.png}")"
+[ -f "$PIC" ] || { echo "Picture not found: ${1:-}. Nothing was changed."; exit 1; }
 B=$R/var/lib/noir-login-backup; H=$R/var/lib/plasmalogin; C=$H/.config; U=$R/usr/local; E=$R/etc/plasmalogin.conf.d; M=$R/etc/plasmalogin.conf
 [ -d "$H" ] || { echo "The login manager folder is missing, nothing was changed."; exit 1; }
 for f in assets/noir-4k.png build/NoirMaterial.colors build/icons/index.theme build/theme/metadata.json assets/fonts login/config/kdeglobals login/wallpaper.conf; do [ -e "$S/$f" ] || { echo "Missing $f, nothing was changed."; exit 1; }; done
@@ -14,7 +16,7 @@ fi
 if [ ! -f "$B/done" ]; then mkdir -p "$B"; chmod 700 "$B"; for f in kdeglobals plasmarc; do [ ! -e "$C/$f" ] || cp -a "$C/$f" "$B/$f"; done; touch "$B/done"; fi
 # 3. shared files
 mkdir -p "$U/share/wallpapers" "$U/share/color-schemes" "$U/share/icons/NoirMaterial" "$U/share/plasma/desktoptheme/noir" "$U/share/fonts/noir" "$U/sbin"
-install -m644 "$S/assets/noir-4k.png" "$U/share/wallpapers/noir-desktop.png"
+install -m644 "$PIC" "$U/share/wallpapers/noir-desktop.png"
 install -m644 "$S/build/NoirMaterial.colors" "$U/share/color-schemes/NoirMaterial.colors"
 cp -r --no-preserve=all "$S/build/icons/." "$U/share/icons/NoirMaterial/"; cp -r --no-preserve=all "$S/build/theme/." "$U/share/plasma/desktoptheme/noir/"; cp -r --no-preserve=all "$S/assets/fonts/." "$U/share/fonts/noir/"
 chmod -R u=rwX,go=rX "$U/share/icons/NoirMaterial" "$U/share/plasma" "$U/share/fonts/noir"

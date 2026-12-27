@@ -9,7 +9,7 @@ usage() { cat <<'U'
 Usage: ./install.sh [options]
   --city NAME               city for the weather card (looked up with Open-Meteo)
   --wallpaper FILE          your own picture for the desktop (default: grey circles)
-  --lock-wallpaper FILE     your own picture for the lock screen (default: same as the desktop)
+  --lock-wallpaper FILE     your own picture for the lock and login screens (default: same as the desktop)
   --layout / --no-layout    replace your panels with the top bar, dock and widgets
   --apps / --no-apps        theme kitty, VS Code, Firefox, Brave, VLC and Telegram, if installed
   --lock / --no-lock        lock screen with the large clock
@@ -89,7 +89,7 @@ fi
 
 if [ $LOGIN = 1 ]; then
   step "Login screen"
-  if [ -d /var/lib/plasmalogin ]; then sudo "$PWD/login/install.sh" || note "The login screen was not changed."; else note "Skipped: this needs Plasma Login Manager."; fi
+  if [ -d /var/lib/plasmalogin ]; then sudo "$PWD/login/install.sh" "${LOCKWALL:-${WALL:-$PWD/assets/noir-4k.png}}" || note "The login screen was not changed."; else note "Skipped: this needs Plasma Login Manager."; fi
 fi
 
 step "Done"
