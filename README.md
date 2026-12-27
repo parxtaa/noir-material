@@ -4,6 +4,10 @@ Android's Material You for KDE Plasma 6, in soft noir greys with one mist blue a
 
 ![Desktop](docs/desktop.png)
 
+| Apps | Lock screen |
+|---|---|
+| ![Dolphin and kitty](docs/apps.png) | ![Lock screen](docs/lock.png) |
+
 ## Install
 
 ```bash
@@ -55,7 +59,7 @@ This brings back the settings you had before the first install. Packages stay in
 
 ## Credits and licenses
 
-Scripts, widgets, colors and the VS Code theme are under the [MIT License](LICENSE). Other parts keep their own:
+Scripts, widgets, colors and the VS Code theme are under the [MIT License](LICENSE). Other parts keep their own (texts in [`licenses/`](licenses) and next to the fonts):
 
 - [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) (rounded cut): SIL Open Font License, in `assets/fonts`
 - [Material Symbols](https://github.com/google/material-design-icons): Apache License 2.0, in `assets/symbols`
