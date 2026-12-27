@@ -7,7 +7,7 @@ Android's Material You for KDE Plasma 6, in soft noir greys with one mist blue a
 ## Install
 
 ```bash
-git clone <this repo> noir-material
+git clone https://github.com/parxtaa/noir-material.git
 cd noir-material
 ./install.sh
 ```
