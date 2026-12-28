@@ -5,9 +5,10 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 built=${XDG_DATA_HOME:-$HOME/.local/share}/noir-desktop/windows/local.noir.windows.so
 dest=/usr/lib64/qt6/plugins/org.kde.kdecoration3
+# --notify also makes KDE redraw the button pictures that Brave and GTK apps use
 use() { # LIBRARY THEME
-    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$1"
-    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "$2"
+    kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key library "$1"
+    kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key theme "$2"
     qdbus-qt6 org.kde.KWin /KWin reconfigure >/dev/null
 }
 if [ "${1:-}" = remove ]; then
