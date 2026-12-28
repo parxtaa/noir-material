@@ -9,6 +9,8 @@ import "Palette.js" as P
 PlasmoidItem {
     id: root
     Mpris.Mpris2Model { id: players }
+    readonly property var list: players
+    Follow { id: follow; players: root.list }
     readonly property var player: players.currentPlayer
     readonly property bool playing: player ? player.playbackStatus === Mpris.PlaybackStatus.Playing : false
     readonly property bool active: !!player && (playing || !!player.track) && player.playbackStatus !== Mpris.PlaybackStatus.Stopped
@@ -124,10 +126,10 @@ PlasmoidItem {
                         property bool shown: true
                         onPidChanged: Qt.callLater(full.recount)
                         visible: shown
-                        readonly property bool on: players.currentIndex === index
+                        readonly property bool on: isMultiplexer ? follow.auto : !follow.auto && follow.picked === pid
                         width: Math.min(150, name.implicitWidth + 28); height: 32; radius: 16; color: on ? P.accent : chipArea.containsMouse ? "#54575c" : P.higher
                         Label { id: name; anchors.centerIn: parent; width: Math.min(implicitWidth, 122); text: chip.isMultiplexer ? "Auto" : root.nice(chip.identity); font.pixelSize: 13; font.weight: chip.on ? Font.DemiBold : Font.Normal; color: chip.on ? P.onAccent : P.text }
-                        MouseArea { id: chipArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: players.currentIndex = chip.index }
+                        MouseArea { id: chipArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: chip.isMultiplexer ? follow.release() : follow.pick(chip.index, chip.pid) }
                     }
                 }
             }

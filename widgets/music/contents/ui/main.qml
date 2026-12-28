@@ -11,6 +11,8 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
     Mpris.Mpris2Model { id: players }
+    readonly property var list: players
+    Follow { players: root.list }
     readonly property var player: players.currentPlayer
     readonly property bool playing: player ? player.playbackStatus === Mpris.PlaybackStatus.Playing : false
     TaskManager.TasksModel { id: tasks; groupMode: TaskManager.TasksModel.GroupDisabled; filterByVirtualDesktop: false; filterByScreen: false; filterByActivity: false }
