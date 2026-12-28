@@ -25,6 +25,15 @@ Run it as your normal user from inside Plasma. It asks before each part, backs u
 
 `-y` says yes to everything, including replacing your panels, adding the Terra repo and theming the login screen. Add `--no-login`, `--no-layout` and so on to leave parts out.
 
+### Round window buttons (optional)
+
+```
+bash windows/install.sh          # turn on
+bash windows/install.sh remove   # back to Darkly's own buttons
+```
+
+This is a small modified copy of Darkly's window decoration. The first run builds it in a container, so it needs `podman` and `git` and downloads a few hundred MB. It asks for your password to copy one file into `/usr/lib64/qt6/plugins`. Fedora only. If a KDE update makes it stop loading, run `bash windows/build.sh` and then install again.
+
 ## What you get
 
 | Part | What changes |
@@ -66,4 +75,4 @@ Scripts, widgets, colors and the VS Code theme are under the [MIT License](LICEN
 - [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set) icons by dirn: GPL-3.0, downloaded and restyled during install
 - `effects/` are tuned copies of KWin's scale and squash effects by Vlad Zahorodnii: see the license lines in each file
 - `apps/telegram/base-night.attheme` comes from Telegram for Android: GPL-2.0, and `Noir.attheme` is made from it
-- [Darkly](https://github.com/Bali10050/Darkly): installed as a package; its Plasma theme is recolored on your computer
+- [Darkly](https://github.com/Bali10050/Darkly): installed as a package; its Plasma theme is recolored on your computer. `windows/` holds a patch for its window decoration (GPL-2.0-or-later)

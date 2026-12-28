@@ -1,0 +1,276 @@
+diff --git a/kdecoration/darkly.h b/kdecoration/darkly.h
+index 040c6f8..b17ff3c 100644
+--- a/kdecoration/darkly.h
++++ b/kdecoration/darkly.h
+@@ -45,7 +45,9 @@ static constexpr qreal Frame_FrameRadius = 5;
+ static constexpr int TitleBar_TopMargin = 2;
+ static constexpr int TitleBar_BottomMargin = 2;
+ static constexpr int TitleBar_SideMargin = 4;
+-static constexpr int TitleBar_ButtonSpacing = 2;
++static constexpr int TitleBar_ButtonSpacing = 1;
++// from the window edge to the first button
++static constexpr qreal TitleBar_ButtonMargin = 2.5;
+ 
+ // shadow dimensions (pixels)
+ static constexpr int Shadow_Overlap = 3;
+diff --git a/kdecoration/darkly.json b/kdecoration/darkly.json
+index 24aee5f..55810ae 100644
+--- a/kdecoration/darkly.json
++++ b/kdecoration/darkly.json
+@@ -1,110 +1,12 @@
+ {
+     "KPlugin": {
+-        "Description": "Window decoration using the Darkly visual style for the Plasma Desktop",
+-        "Description[ar]": "زخرفة نوافذ تستخدم نمط «نسيم» المرئيّ لسطح مكتب «بلازما»",
+-        "Description[az]": "Plazma Masaüstü üçün Darkly vizual üslubundan istifadə edən pəncərə dekorasiyası",
+-        "Description[bg]": "Декорация на прозорци, използваща Darkly визуален стил за работнаta среда на Plasma",
+-        "Description[ca@valencia]": "Decoració de les finestres que utilitza l'estil visual Darkly per a l'escriptori Plasma",
+-        "Description[ca]": "Decoració de les finestres que usa l'estil visual Darkly per a l'escriptori Plasma",
+-        "Description[cs]": "Dekorace oken pro pracovní plochu Plasma využívající styl Darkly",
+-        "Description[da]": "Vinduesdekoration som bruger den visuelle stil Darkly til Plasma-skrivebordet",
+-        "Description[de]": "Fensterdekoration im Darkly-Design für die Plasma-Arbeitsfläche",
+-        "Description[el]": "Διακοσμήσεις παραθύρων με το στιλ του Darkly για την επιφάνεια εργασίας Plasma",
+-        "Description[en_GB]": "Window decoration using the Darkly visual style for the Plasma Desktop",
+-        "Description[eo]": "Fenestraĵa ornamo",
+-        "Description[es]": "Decoración de ventanas que usa el estilo visual Darkly para el escritorio Plasma",
+-        "Description[et]": "Plasma töölaua akende dekoratsioon Darkly'i visuaalse stiiliga",
+-        "Description[eu]": "Leiho apainketa Plasma mahaigainerako Darkly ikus-estiloa erabiliz",
+-        "Description[fi]": "Darkly-tyyliä käyttävä ikkunan kehys Plasma-työpöydälle",
+-        "Description[fr]": "Décorations de fenêtres utilisant le style visuel Darkly pour le bureau Plasma",
+-        "Description[gl]": "Decoración de xanelas que usa o estilo visual Darkly para o escritorio Plasma.",
+-        "Description[hi]": "प्लाज़्मा डेस्कटॉप के लिए ब्रीज़ दृश्य शैली का उपयोग करके विंडो सजावट",
+-        "Description[hu]": "A Darkly vizuális stílusát használó ablakdekoráció",
+-        "Description[ia]": "Decoration de fenestra usante le stilo visual Darkly (Darkly) per le scriptorio de Plasma",
+-        "Description[id]": "Dekorasi jendela menggunakan gaya visual Darkly untuk Desktop Plasma",
+-        "Description[it]": "Decorazione per finestre che usa lo stile visuale di Brezza per il desktop Plasma",
+-        "Description[ja]": "Plasma デスクトップのための Darkly スタイルを使用したウィンドウ装飾",
+-        "Description[ka]": "ფანჯრების დეკორაცია Darkly-ის ვიზუალის სტილში, Plasma Desktop-სთვის",
+-        "Description[ko]": "Plasma 데스크톱의 Darkly 시각 스타일을 사용하는 창 장식",
+-        "Description[lt]": "Langų dekoracijos, naudojant Darkly vaizdinį stilių, skirtą Plasma darbalaukiui",
+-        "Description[nb]": "Vinduspynt som bruker Darkly-stilen for Plasma-skrivebordet",
+-        "Description[nl]": "Vensterdecoratie met gebruik van de visuele stijl Darkly voor het Plasma bureaublad",
+-        "Description[nn]": "Vindaugspynt som brukar Darkly-stilen for Plasma-skrivebordet",
+-        "Description[pa]": "ਪਲਾਜ਼ਮਾ ਡੈਸਕਟਾਪ ਲਈ ਬਰੀਜ਼ ਦਿੱਖ ਸਟਾਈਲ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਵਿੰਡੋ ਸਜਾਵਟ",
+-        "Description[pl]": "Okna zgodne ze stylem Bryzy dla Pulpitu Plazmy",
+-        "Description[pt]": "Decoração de janelas que usa o estilo visual Darkly para a Área de Trabalho Plasma",
+-        "Description[pt_BR]": "Decoração de janelas que usa o estilo visual Darkly para o Plasma Desktop",
+-        "Description[ro]": "Decorații de fereastră folosind stilul vizual Briză pentru biroul Plasma",
+-        "Description[ru]": "Оформление окон Darkly",
+-        "Description[sk]": "Dekorácia okien pomocou vizuálneho štýlu Vánok pre plochu Plasma",
+-        "Description[sl]": "Okraski oken, ki uporabljajo vidni slog teme Sapica za namizje Plasma",
+-        "Description[sr@ijekavian]": "Декорација прозора са Поветарцем као визуелним стилом за плазма површ.",
+-        "Description[sr@ijekavianlatin]": "Dekoracija prozora sa Povetarcem kao vizuelnim stilom za plasma površ.",
+-        "Description[sr@latin]": "Dekoracija prozora sa Povetarcem kao vizuelnim stilom za plasma površ.",
+-        "Description[sr]": "Декорација прозора са Поветарцем као визуелним стилом за плазма површ.",
+-        "Description[sv]": "Fönsterdekoration med den visuella stilen Darkly för Plasma skrivbord",
+-        "Description[ta]": "பிரீஸ் பாங்கிலுள்ள பிளாஸ்மா பணிமேடைக்கான விளிம்புத்திட்டம்",
+-        "Description[tg]": "Ороиши равзана бо истифодаи услуби намоёнии Насим барои мизи кории Plasma",
+-        "Description[tr]": "Plasma Masaüstü için Esinti görsel biçemini kullanan pencere dekorasyonu",
+-        "Description[uk]": "Обрамлення вікон з використанням візуального стилю Darkly для стільничного середовища Плазми",
+-        "Description[x-test]": "xxWindow decoration using the Darkly visual style for the Plasma Desktopxx",
+-        "Description[zh_CN]": "Darkly 微风视觉风格的 Plasma 桌面窗口装饰",
+-        "Description[zh_TW]": "使用 Plasma 桌面 Darkly 視覺樣式的視窗裝飾",
++        "Description": "Darkly's window decoration with round Noir buttons",
+         "EnabledByDefault": true,
+-        "Name": "Darkly",
+-        "Name[ar]": "نسيم",
+-        "Name[az]": "Darkly",
+-        "Name[bg]": "Darkly",
+-        "Name[ca@valencia]": "Darkly",
+-        "Name[ca]": "Darkly",
+-        "Name[cs]": "Darkly",
+-        "Name[da]": "Darkly",
+-        "Name[de]": "Darkly",
+-        "Name[el]": "Darkly",
+-        "Name[en_GB]": "Darkly",
+-        "Name[eo]": "Darkly",
+-        "Name[es]": "Darkly",
+-        "Name[et]": "Darkly",
+-        "Name[eu]": "Darkly",
+-        "Name[fi]": "Darkly",
+-        "Name[fr]": "Darkly",
+-        "Name[gl]": "Darkly",
+-        "Name[hi]": "ब्रीज़",
+-        "Name[hu]": "Darkly",
+-        "Name[ia]": "Darkly (Darkly)",
+-        "Name[id]": "Darkly",
+-        "Name[it]": "Brezza",
+-        "Name[ja]": "Darkly",
+-        "Name[ka]": "Darkly",
+-        "Name[ko]": "Darkly",
+-        "Name[lt]": "Darkly",
+-        "Name[nb]": "Darkly",
+-        "Name[nl]": "Darkly",
+-        "Name[nn]": "Darkly",
+-        "Name[pa]": "ਬਰੀਜ਼",
+-        "Name[pl]": "Bryza",
+-        "Name[pt]": "Darkly",
+-        "Name[pt_BR]": "Darkly",
+-        "Name[ro]": "Briză",
+-        "Name[ru]": "Darkly",
+-        "Name[sk]": "Vánok",
+-        "Name[sl]": "Sapica",
+-        "Name[sr@ijekavian]": "Поветарац",
+-        "Name[sr@ijekavianlatin]": "Povetarac",
+-        "Name[sr@latin]": "Povetarac",
+-        "Name[sr]": "Поветарац",
+-        "Name[sv]": "Darkly",
+-        "Name[ta]": "பிரீஸ்",
+-        "Name[tg]": "Насим",
+-        "Name[tr]": "Esinti",
+-        "Name[uk]": "Darkly",
+-        "Name[x-test]": "xxDarklyxx",
+-        "Name[zh_CN]": "Darkly 微风",
+-        "Name[zh_TW]": "Darkly"
++        "Name": "Noir Material"
+     },
+     "X-KDE-ConfigModule": "kcm_darklydecoration",
+     "org.kde.kdecoration3": {
+         "blur": false,
+         "recommendedBorderSize": "None"
+     }
+-}
++}
+\ No newline at end of file
+diff --git a/kdecoration/darklybutton.cpp b/kdecoration/darklybutton.cpp
+index b51aedc..7d720e3 100644
+--- a/kdecoration/darklybutton.cpp
++++ b/kdecoration/darklybutton.cpp
+@@ -172,6 +172,11 @@ void Button::drawIcon(QPainter *painter) const
+     if ( (c && c->isMaximized()) && d->internalSettings()->floatingTitlebar() )  painter->translate(1, 2);
+     else painter->translate(1, 1);
+ 
++    if (type() == DecorationButtonType::Close || type() == DecorationButtonType::Maximize || type() == DecorationButtonType::Minimize) {
++        drawNoir(painter);
++        return;
++    }
++
+     if ((type() == DecorationButtonType::Close || type() == DecorationButtonType::Maximize || type() == DecorationButtonType::Minimize) && d->internalSettings()->trafficLights()){
+         drawTrafficLight(painter);
+         return;
+@@ -327,6 +332,62 @@ void Button::drawIcon(QPainter *painter) const
+     }
+ }
+ 
++//__________________________________________________________________
++void Button::drawNoir(QPainter *painter) const
++{
++    auto d = qobject_cast<Decoration *>(decoration());
++    if (!d)
++        return;
++
++    // the raised grey of the color scheme, a step lighter under the pointer
++    const QColor base = KColorScheme(QPalette::Active, KColorScheme::Button).background(KColorScheme::NormalBackground).color();
++    qreal lift = isHovered() ? 1.0 : 0.0;
++    if (m_animation->state() == QAbstractAnimation::Running)
++        lift = m_opacity;
++    if (isPressed())
++        lift = 2.2;
++
++    painter->setPen(Qt::NoPen);
++    painter->setBrush(KColorUtils::mix(base, d->fontColor(), 0.077 * lift));
++    painter->drawEllipse(QRectF(0.7, 0.7, 16.6, 16.6));
++
++    QColor mark = d->fontColor();
++    if (!isEnabled())
++        mark.setAlphaF(mark.alphaF() * 0.4);
++    QPen pen(mark, 1.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
++    painter->setPen(pen);
++    painter->setBrush(Qt::NoBrush);
++
++    switch (type()) {
++    case DecorationButtonType::Close:
++        painter->drawLine(QPointF(6.5, 6.5), QPointF(11.5, 11.5));
++        painter->drawLine(QPointF(11.5, 6.5), QPointF(6.5, 11.5));
++        break;
++
++    case DecorationButtonType::Minimize:
++        painter->drawLine(QPointF(6.2, 9), QPointF(11.8, 9));
++        break;
++
++    case DecorationButtonType::Maximize:
++        if (isChecked()) {
++            // restore: a small square in front of another
++            painter->drawRoundedRect(QRectF(5.1, 7.7, 5.2, 5.2), 1.5, 1.5);
++            QPainterPath back;
++            back.moveTo(8.0, 5.1);
++            back.lineTo(11.0, 5.1);
++            back.quadTo(12.9, 5.1, 12.9, 7.0);
++            back.lineTo(12.9, 10.0);
++            painter->drawPath(back);
++        } else {
++            painter->drawRoundedRect(QRectF(6.2, 6.2, 5.6, 5.6), 1.6, 1.6);
++        }
++        break;
++
++    default:
++        break;
++    }
++}
++
+ //__________________________________________________________________
+ void Button::drawTrafficLight(QPainter *painter) const
+ {
+diff --git a/kdecoration/darklybutton.h b/kdecoration/darklybutton.h
+index 94bd5e7..7201aa9 100644
+--- a/kdecoration/darklybutton.h
++++ b/kdecoration/darklybutton.h
+@@ -155,6 +155,9 @@ private:
+     void drawIcon(QPainter *) const;
+     void drawTrafficLight(QPainter *) const;
+ 
++    //* Noir: a filled circle with a small rounded mark
++    void drawNoir(QPainter *painter) const;
++
+     //*@name colors
+     //@{
+     QColor foregroundColor() const;
+diff --git a/kdecoration/darklydecoration.cpp b/kdecoration/darklydecoration.cpp
+index 5f982d9..67d969d 100644
+--- a/kdecoration/darklydecoration.cpp
++++ b/kdecoration/darklydecoration.cpp
+@@ -56,7 +56,7 @@
+ #include <cmath>
+ #include <vector>
+ 
+-K_PLUGIN_FACTORY_WITH_JSON(DarklyDecoFactory, "darkly.json", registerPlugin<Darkly::Decoration>(); registerPlugin<Darkly::Button>(); Darkly::EffectLoader::start();)
++K_PLUGIN_FACTORY_WITH_JSON(DarklyDecoFactory, "darkly.json", registerPlugin<Darkly::Decoration>(); registerPlugin<Darkly::Button>();)
+ 
+ namespace
+ {
+@@ -1069,7 +1069,7 @@ if (m_internalSettings->floatingTitlebar()){
+ 
+         // padding
+         int vPadding = (isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin) + (isMaximized() ? 0 : 1);
+-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
++        const int hPadding = s->smallSpacing() * Metrics::TitleBar_ButtonMargin;
+ 
+         if (isLeftEdge()) {
+             // add offsets on the side buttons, to preserve padding, but satisfy Fitts law
+@@ -1096,7 +1096,7 @@ if (m_internalSettings->floatingTitlebar()){
+ 
+         // padding
+         int vPadding = (isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin) + (isMaximized() ? 0 : 1);
+-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
++        const int hPadding = s->smallSpacing() * Metrics::TitleBar_ButtonMargin;
+ 
+         if (isRightEdge()) {
+             auto button = static_cast<Button *>(m_rightButtons->buttons().back());
+@@ -1143,7 +1143,7 @@ if (m_internalSettings->floatingTitlebar()){
+ 
+         // padding
+         const int vPadding = isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin;
+-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
++        const int hPadding = s->smallSpacing() * Metrics::TitleBar_ButtonMargin;
+         if (isLeftEdge()) {
+             // add offsets on the side buttons, to preserve padding, but satisfy Fitts law
+             auto button = static_cast<Button *>(m_leftButtons->buttons().front());
+@@ -1169,7 +1169,7 @@ if (m_internalSettings->floatingTitlebar()){
+ 
+         // padding
+         const int vPadding = isTopEdge() ? 0 : s->smallSpacing() * Metrics::TitleBar_TopMargin;
+-        const int hPadding = s->smallSpacing() * Metrics::TitleBar_SideMargin;
++        const int hPadding = s->smallSpacing() * Metrics::TitleBar_ButtonMargin;
+         if (isRightEdge()) {
+             auto button = static_cast<Button *>(m_rightButtons->buttons().back());
+ 
