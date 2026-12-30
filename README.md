@@ -8,6 +8,8 @@ Android's Material You for KDE Plasma 6, in soft noir greys with one mist blue a
 |---|---|
 | ![Dolphin and kitty](docs/apps.png) | ![Lock screen](docs/lock.png) |
 
+The round window buttons are an [optional extra step](#round-window-buttons-optional).
+
 ## Install
 
 ```bash
