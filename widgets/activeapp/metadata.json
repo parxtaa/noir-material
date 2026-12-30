@@ -1,0 +1,1 @@
+{"KPackageStructure": "Plasma/Applet", "KPlugin": {"Id": "local.noir.activeapp", "Name": "Noir Active App", "Description": "Name of the app you are using", "Icon": "window", "Category": "Windows and Tasks", "License": "MIT", "Version": "1.0"}, "X-Plasma-API-Minimum-Version": "6.0"}

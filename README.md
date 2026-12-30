@@ -39,7 +39,7 @@ This is a small modified copy of Darkly's window decoration. The first run build
 | Part | What changes |
 |---|---|
 | Desktop | Colors, font, rounded windows, Android-style icons, wallpaper, open/close/minimize animations |
-| Layout | Slim top bar with a music player, round dock with dots for open apps, five cards: clock, weather, battery, system, music |
+| Layout | Slim top bar with the active app, a music player and a clock, round dock with dots for open apps, five cards: clock, weather, battery, system, music |
 | Lock screen | Large two-line clock |
 | Login screen | Same colors, font and wallpaper (Plasma Login Manager only) |
 | Apps, if installed | kitty, VS Code, Firefox, Brave, VLC, Telegram for desktop and Android |

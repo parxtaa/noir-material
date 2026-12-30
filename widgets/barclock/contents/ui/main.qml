@@ -23,8 +23,8 @@ PlasmoidItem {
         Row {
             id: label
             anchors.centerIn: parent; spacing: 10
-            Label { text: Qt.formatTime(root.now, "h:mm AP"); font.pixelSize: 15; font.weight: Font.DemiBold }
             Label { text: Qt.formatDate(root.now, "ddd d MMM"); font.pixelSize: 15; color: P.dim }
+            Label { text: Qt.formatTime(root.now, "h:mm AP"); font.pixelSize: 15; font.weight: Font.DemiBold }
         }
     }
 
